@@ -16,6 +16,7 @@ export default function PhotoGrid() {
               fill
               sizes="(max-width: 430px) 45vw, 190px"
               className="object-cover"
+              style={{ objectPosition: photo.position }}
             />
           </div>
         ))}

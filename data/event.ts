@@ -56,8 +56,17 @@ export const event = {
       position: "52% 20%",
     },
     gallery: [
-      { src: "/images/yuji-2.jpg", alt: "Yuji" },
-      { src: "/images/yuji-3.jpg", alt: "Yuji" },
+      {
+        src: "/images/yuji-2.jpg",
+        alt: "Yuji on his play mat, grinning at the camera",
+        /** Same nudge as the hero. The slot is wide, the photo is tall. */
+        position: "50% 25%",
+      },
+      {
+        src: "/images/yuji-3.jpg",
+        alt: "Yuji close up, mouth open mid-babble",
+        position: "50% 50%",
+      },
     ],
   },
 } as const;
