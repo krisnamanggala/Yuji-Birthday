@@ -46,12 +46,16 @@ Put your files in `public/images/`, then point at them in `data/event.ts` →
 | Gallery right | `public/images/yuji-3.jpg` | half-width, 150px tall |
 
 Keep the same filenames and you don't have to edit any code — just overwrite the
-files. `yuji-2.jpg` and `yuji-3.jpg` currently hold dashed placeholders.
+files.
 
 Use a **portrait** crop for the hero (roughly 3:4 or taller). If his face sits
 too high or low, nudge `photos.hero.position` — it's a CSS `object-position`,
 so `"52% 20%"` means *horizontally centred, near the top*. Lower the second
 number to show more of the top of the photo.
+
+Each gallery photo takes the same `position`. The two slots are **wide and
+short** while a phone photo is tall, so the top and bottom get trimmed — if a
+face ends up half cut, that's the number to reach for.
 
 Photos are served through `next/image`, so they're resized, converted to
 WebP/AVIF and lazy-loaded automatically. Upload the full-resolution file; don't
