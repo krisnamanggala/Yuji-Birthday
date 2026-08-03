@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: theme("colors.shell");
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: theme("colors.sage");
+    text-decoration: none;
+  }
+  a:hover {
+    color: theme("colors.pine");
+  }
+
+  ::selection {
+    background: rgb(63 80 57 / 0.16);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid theme("colors.sage");
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Scroll reveal is ADDITIVE on purpose: the markup ships visible and JS only
+ * adds `.pre` once an observer exists to take it off again. If JS never runs,
+ * the invitation is still perfectly readable.
+ */
+@layer utilities {
+  [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  [data-reveal].pre {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-reveal].pre.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].pre {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    animation: none !important;
+  }
+}
