@@ -84,7 +84,16 @@ export function findGuest(code: string): Guest | undefined {
   return guests.find((g) => g.code === wanted);
 }
 
-/** Used for absolute URLs in the WhatsApp/social preview. */
+/**
+ * Used for absolute URLs in the WhatsApp/social preview.
+ *
+ * Set NEXT_PUBLIC_SITE_URL to override — you only need it for a custom domain.
+ * On Vercel, VERCEL_PROJECT_PRODUCTION_URL is filled in automatically with the
+ * project's production domain (no protocol), so a plain deploy is correct with
+ * nothing to configure. The last line is the local/other-host fallback.
+ */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://yuji-first-birthday.vercel.app";
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://yuji-first-birthday.vercel.app");

@@ -149,30 +149,33 @@ WhatsApp caches previews aggressively. After changing it, test with a fresh URL
 
 ## Deploy to Vercel through GitHub
 
-1. Create an empty GitHub repository.
-2. Push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Yuji's first birthday invitation"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
-   git push -u origin main
-   ```
-3. On [vercel.com](https://vercel.com) → **Add New… → Project** → import the
-   repo. Everything is auto-detected; no build settings to change.
-4. Add one environment variable so the WhatsApp preview uses your real domain:
+The code already lives on GitHub, so this is an import — no environment
+variables, no build settings.
 
-   | Name | Value |
-   | --- | --- |
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-project.vercel.app` |
-
-   Then **Deployments → Redeploy**. (Skip this and previews still work, they
-   just point at the fallback URL in `data/event.ts`.)
-5. Share the links. Paste the full URL into WhatsApp:
+1. On [vercel.com](https://vercel.com) → **Add New… → Project**.
+2. Pick the `Yuji-Birthday` repository and press **Import**. Vercel detects
+   Next.js on its own; leave every field alone.
+3. Press **Deploy** and wait about a minute.
+4. Share the links. Paste the full URL into WhatsApp:
    `https://your-project.vercel.app/invite/gung-niyang`
 
 Every push to `main` redeploys automatically.
+
+### Why there's nothing to configure
+
+The WhatsApp preview needs to know the site's own address. Vercel sets
+`VERCEL_PROJECT_PRODUCTION_URL` to the production domain on every build, and
+`data/event.ts` reads it, so the previews are correct from the first deploy.
+
+Put the site on a **custom domain** later and that variable still points at the
+`.vercel.app` address. That's the one case where you add a variable yourself —
+Vercel dashboard → **Settings → Environment Variables**:
+
+| Name | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://yuji.example.com` |
+
+Then **Deployments → Redeploy**. It takes precedence over everything else.
 
 ---
 
