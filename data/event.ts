@@ -1,0 +1,90 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  THE ONLY FILE YOU NEED TO EDIT FOR CONTENT.
+ *  Event details, the WhatsApp number, the map link, the guest
+ *  list, the photos and the parents' note all live here.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+export const event = {
+  childName: "Yuji",
+  title: "Yuji's 1st Birthday",
+  scriptLine: "Yuji is turning",
+  displayWord: "one",
+
+  /** Human-readable, shown on the card. */
+  dateLabel: "Sunday, 9 August 2026",
+  timeLabel: "17.00 — 19.00",
+  timezoneLabel: "WIB",
+
+  venue: "Steak 21 VIP",
+  addressShort: "Gading Serpong, Tangerang",
+  addressNote:
+    "VIP room reserved under Yuji's name. Please arrive a little before five.",
+
+  /** REPLACE: paste a fresh Google Maps share link. */
+  mapsUrl: "https://maps.app.goo.gl/59KqBG5MH1HeJAGp7",
+
+  /** REPLACE: RSVP WhatsApp number, digits only, country code first. */
+  whatsappNumber: "6282226662252",
+
+  /**
+   * Machine times. WIB is UTC+7, so 17.00 WIB = 10:00 UTC.
+   * Keep all three in step if you move the party.
+   */
+  startsAtISO: "2026-08-09T17:00:00+07:00",
+  endsAtISO: "2026-08-09T19:00:00+07:00",
+  icsStartUTC: "20260809T100000Z",
+  icsEndUTC: "20260809T120000Z",
+
+  /** Short note from the parents. Set `parentsNote` to "" to hide the panel. */
+  parentsNote: [
+    "A year ago he arrived and made us three. Thank you for every prayer, every visit, and every small kindness that carried us through his first year.",
+    "We would love for you to be in the room when he turns one.",
+  ],
+  parentsSignature: "Mommy & Papajung",
+
+  /**
+   * REPLACE: drop your own files in /public/images and point here.
+   * `hero` is the portrait at the top; `gallery` is the pair below.
+   */
+  photos: {
+    hero: {
+      src: "/images/yuji-hero.jpg",
+      alt: "Yuji, about to turn one",
+      /** Nudge the crop: "50% 20%" = horizontally centred, near the top. */
+      position: "52% 20%",
+    },
+    gallery: [
+      { src: "/images/yuji-2.jpg", alt: "Yuji" },
+      { src: "/images/yuji-3.jpg", alt: "Yuji" },
+    ],
+  },
+} as const;
+
+/**
+ * GUESTS.
+ * `code` becomes the URL: /invite/gung-niyang
+ * Add a line, get a new invitation. No other file changes.
+ */
+export type Guest = { code: string; name: string };
+
+export const guests: Guest[] = [
+  { code: "gung-niyang", name: "Gung Niyang" },
+  { code: "tucak", name: "Tucak" },
+  { code: "bujung", name: "Bujung" },
+  { code: "jikgung", name: "Jikgung" },
+  { code: "gung-ninik", name: "Gung Ninik" },
+  { code: "gungkaknom", name: "Gungkaknom" },
+  { code: "bugek-oky", name: "Bugek Oky" },
+];
+
+export function findGuest(code: string): Guest | undefined {
+  const wanted = decodeURIComponent(code ?? "").toLowerCase().trim();
+  return guests.find((g) => g.code === wanted);
+}
+
+/** Used for absolute URLs in the WhatsApp/social preview. */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://yuji-first-birthday.vercel.app";
