@@ -73,15 +73,15 @@ export const event = {
 
 /**
  * GUESTS.
- * `code` becomes the URL: /invite/gung-niyang
+ * `code` becomes the URL: /invite/gung-niang
  * Add a line, get a new invitation. No other file changes.
  */
 export type Guest = { code: string; name: string };
 
 export const guests: Guest[] = [
-  { code: "gung-niyang", name: "Gung Niyang" },
+  { code: "gung-niang", name: "Gung Niang" },
   { code: "tucak", name: "Tucak" },
-  { code: "bujung", name: "Bujung" },
+  { code: "bujung-chintya", name: "Bujung Chintya" },
   { code: "jikgung", name: "Jikgung" },
   { code: "gung-ninik", name: "Gung Ninik" },
   { code: "gungkaknom", name: "Gungkaknom" },
