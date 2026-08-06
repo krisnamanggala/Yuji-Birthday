@@ -98,11 +98,11 @@ export function findGuest(code: string): Guest | undefined {
  *
  * Set NEXT_PUBLIC_SITE_URL to override — you only need it for a custom domain.
  * On Vercel, VERCEL_PROJECT_PRODUCTION_URL is filled in automatically with the
- * project's production domain (no protocol), so a plain deploy is correct with
- * nothing to configure. The last line is the local/other-host fallback.
+ * project's production domain (no protocol). The fallback keeps OG URLs
+ * correct for this project's production domain when that variable is absent.
  */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://yuji-first-birthday.vercel.app");
+    : "https://yuji-birthday.vercel.app");
