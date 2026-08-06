@@ -15,7 +15,7 @@ export function buildIcs(guestCode: string): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Yuji//Birthday//EN",
+    "PRODID:-//Gung Yuji//Birthday//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:yuji-first-birthday-${guestCode || "guest"}@invite`,

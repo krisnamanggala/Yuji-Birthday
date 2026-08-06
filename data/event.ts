@@ -7,9 +7,9 @@
  */
 
 export const event = {
-  childName: "Yuji",
-  title: "Yuji's 1st Birthday",
-  scriptLine: "Yuji is turning",
+  childName: "Gung Yuji",
+  title: "Gung Yuji's 1st Birthday",
+  scriptLine: "Gung Yuji is turning",
   displayWord: "one",
 
   /** Human-readable, shown on the card. */
@@ -20,7 +20,7 @@ export const event = {
   venue: "Steak 21 VIP",
   addressShort: "Gading Serpong, Tangerang",
   addressNote:
-    "VIP room reserved under Yuji's name. Please arrive a little before five.",
+    "VIP room reserved under Gung Yuji's name. Please arrive a little before five.",
 
   /** REPLACE: paste a fresh Google Maps share link. */
   mapsUrl: "https://maps.app.goo.gl/59KqBG5MH1HeJAGp7",
@@ -51,20 +51,20 @@ export const event = {
   photos: {
     hero: {
       src: "/images/yuji-hero-new.jpg",
-      alt: "Yuji reaching for his first birthday cake",
+      alt: "Gung Yuji reaching for his first birthday cake",
       /** Nudge the crop to keep Yuji and the cake in frame. */
       position: "50% 58%",
     },
     gallery: [
       {
         src: "/images/yuji-gallery-1.jpg",
-        alt: "Yuji celebrating with birthday decorations",
+        alt: "Gung Yuji celebrating with birthday decorations",
         /** Keep Yuji and the birthday backdrop visible in the short tile. */
         position: "50% 58%",
       },
       {
         src: "/images/yuji-gallery-2.jpg",
-        alt: "Yuji with Mommy and Papajung",
+        alt: "Gung Yuji with Mommy and Papajung",
         position: "50% 58%",
       },
     ],
