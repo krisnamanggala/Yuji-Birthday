@@ -86,6 +86,7 @@ export const guests: Guest[] = [
   { code: "gung-ninik", name: "Gung Ninik" },
   { code: "gungkaknom", name: "Gungkaknom" },
   { code: "bugek-oky", name: "Bugek Oky" },
+  { code: "onty-cahya", name: "Onty Cahya" },
 ];
 
 export function findGuest(code: string): Guest | undefined {
