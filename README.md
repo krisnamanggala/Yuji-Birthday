@@ -3,9 +3,9 @@
 A mobile-first, personalised online invitation. One design, seven links:
 
 ```
-/invite/gung-niyang     Gung Niyang
+/invite/gung-niang      Gung Niang
 /invite/tucak           Tucak
-/invite/bujung          Bujung
+/invite/bujung-chintya  Bujung Chintya
 /invite/jikgung         Jikgung
 /invite/gung-ninik      Gung Ninik
 /invite/gungkaknom      Gungkaknom
@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000/invite/gung-niyang
+Then open http://localhost:3000/invite/gung-niang
 
 ---
 
@@ -161,7 +161,7 @@ variables, no build settings.
    Next.js on its own; leave every field alone.
 3. Press **Deploy** and wait about a minute.
 4. Share the links. Paste the full URL into WhatsApp:
-   `https://your-project.vercel.app/invite/gung-niyang`
+   `https://your-project.vercel.app/invite/gung-niang`
 
 Every push to `main` redeploys automatically.
 
