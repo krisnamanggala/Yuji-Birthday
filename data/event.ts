@@ -50,22 +50,22 @@ export const event = {
    */
   photos: {
     hero: {
-      src: "/images/yuji-hero.jpg",
-      alt: "Yuji, about to turn one",
-      /** Nudge the crop: "50% 20%" = horizontally centred, near the top. */
-      position: "52% 20%",
+      src: "/images/yuji-hero-new.jpg",
+      alt: "Yuji reaching for his first birthday cake",
+      /** Nudge the crop to keep Yuji and the cake in frame. */
+      position: "50% 58%",
     },
     gallery: [
       {
-        src: "/images/yuji-2.jpg",
-        alt: "Yuji on his play mat, grinning at the camera",
-        /** Same nudge as the hero. The slot is wide, the photo is tall. */
-        position: "50% 25%",
+        src: "/images/yuji-gallery-1.jpg",
+        alt: "Yuji celebrating with birthday decorations",
+        /** Keep Yuji and the birthday backdrop visible in the short tile. */
+        position: "50% 58%",
       },
       {
-        src: "/images/yuji-3.jpg",
-        alt: "Yuji close up, mouth open mid-babble",
-        position: "50% 50%",
+        src: "/images/yuji-gallery-2.jpg",
+        alt: "Yuji with Mommy and Papajung",
+        position: "50% 58%",
       },
     ],
   },
